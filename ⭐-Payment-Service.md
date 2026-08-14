@@ -1,0 +1,5 @@
+`payment-service` charges on order creation and compensates (refunds) on restaurant rejection — Kafka-driven only, no HTTP controller. Topics, port, and schema are on the **[services-reference.html](https://terrence721.github.io/saga-full/diagrams/services-reference.html)** diagram; the compensation mechanics themselves are on **[saga-flow.html](https://terrence721.github.io/saga-full/diagrams/saga-flow.html)**.
+
+Checking the actual saga dependency graph (not assumed from module build order) showed `payment-service`, not `restaurant-service`, is the real next link after `order-service` — it consumes `OrderCreatedEvent` and produces the event `restaurant-service` itself depends on.
+
+`handleOrderCompensation` — reacting to `restaurant-rejected-topic` — is the concrete example of the pattern this whole repo demonstrates: undoing a charge already committed, because a later saga step failed. See [Saga Flow](./⭐-Saga-Flow) for how it fits with `order-service`'s own reaction to the same event.
