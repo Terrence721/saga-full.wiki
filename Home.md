@@ -18,3 +18,4 @@ This wiki is a set of short pointers, not a duplicate of the real documentation 
 - [Consolidated test report](https://terrence721.github.io/saga-full/test-report.html) — redeployed on every push to `main`
 - [Portfolio page](https://terrence721.github.io/saga-full/portfolio.html)
 - [GitHub Project board](https://github.com/users/Terrence721/projects/3)
+- [Milestones](https://github.com/Terrence721/saga-full/blob/main/todo.md#-milestones) — the high-level build timeline, in `todo.md`
