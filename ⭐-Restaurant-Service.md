@@ -4,4 +4,6 @@
 
 This module's Kafka wiring is what closes the full saga chain end-to-end: `order-service` → `payment-service` → `restaurant-service`, with both upstream services reacting independently to this module's decision. See [Saga Flow](./⭐-Saga-Flow).
 
-`InventoryItem` rows are pre-seeded (`data.sql`, 10 items, two deliberately low-stock) — a real gap the code-review audit caught: nothing else in this repo ever creates one, so without the seed, every real order would hit `ITEM_NOT_FOUND` unconditionally, the module's core function unreachable in any actual run. This module's audit is in progress — see [`docs/code-review.md`](https://github.com/Terrence721/saga-full/blob/main/docs/code-review.md).
+`InventoryItem` rows are pre-seeded (`data.sql`, 10 items, two deliberately low-stock) — a real gap the code-review audit caught: nothing else in this repo ever creates one, so without the seed, every real order would hit `ITEM_NOT_FOUND` unconditionally, the module's core function unreachable in any actual run.
+
+`RestaurantTicket.order_id` also had no unique constraint backstopping the `existsByOrderId` idempotency guard `RestaurantService` uses against duplicate Kafka delivery — a real gap given `RestaurantConsumerConfig`'s plain at-least-once `@KafkaListener`, fixed to match `payment-service`'s identical, already-constrained pattern. This module's audit is in progress — see [`docs/code-review.md`](https://github.com/Terrence721/saga-full/blob/main/docs/code-review.md).
