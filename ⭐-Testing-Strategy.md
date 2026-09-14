@@ -1,4 +1,4 @@
-Four test layers run together here — context boot, unit with mocked collaborators, `@DataJpaTest` repository tests, and in-process gRPC/real-Docker wire integration — each blind to a different failure mode, each with a real bug example only it could have caught. See the **[testing-strategy.html](https://terrence721.github.io/saga-full/diagrams/testing-strategy.html)** diagram for the full breakdown.
+Four test layers run together across the backend — context boot, unit with mocked collaborators, `@DataJpaTest` repository tests, and in-process gRPC/real-Docker wire integration — each blind to a different failure mode, each with a real bug example only it could have caught. See the **[testing-strategy.html](https://terrence721.github.io/saga-full/diagrams/testing-strategy.html)** diagram for the full breakdown.
 
 Two things worth knowing that the diagram doesn't have room for:
 
@@ -6,4 +6,4 @@ Two things worth knowing that the diagram doesn't have room for:
 
 **Bumping a BOM-managed version isn't always enough on its own.** Fixing the Mockito/ByteBuddy incompatibility needed pinning `mockito-core` *and* `byte-buddy` explicitly — Spring's BOM kept forcing ByteBuddy back down even after the Mockito bump alone, since the BOM's constraint can outrank what the newly-bumped library itself declares it needs.
 
-These four layers are all backend/Gradle-side. The `frontend/` module has its own separate suite — Vitest + React Testing Library, 20 tests, run by CI's own dedicated job rather than folded into the aggregated Java report. See [Frontend](./⭐-Frontend).
+The `frontend/` module has its own separate suite on top of these four — Vitest + React Testing Library, 20 tests, run by CI's own dedicated job rather than folded into the aggregated Java report. See [Frontend](./⭐-Frontend).
