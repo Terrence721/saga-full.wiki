@@ -1,0 +1,9 @@
+`frontend/` is a React + TypeScript + Vite + Tailwind register/POS UI - a cashier logs in, places an order, and watches it move live through the saga (`PENDING` → `SUCCESS`/`CANCELLED`), calling `api-gateway-service` directly as its only backend dependency. Not a generic storefront - a UI shaped around the saga this backend already models.
+
+**The native `EventSource` API couldn't be used for live status.** It has no way to set the `Authorization` header `JwtPerimeterGuard` requires on every guarded request, so `streamOrder()` reads the `text/event-stream` response body directly via `fetch()` and parses it by hand instead - the one piece of this frontend with no off-the-shelf browser API to lean on.
+
+**JWT customer identity is decoded client-side, not returned by a dedicated field.** The login response only ever returns the token itself, but the `user-id` claim is already embedded in its payload - JWTs are signed, not encrypted - so a small `jwt.ts` reads it directly rather than adding a backend field just to hand back what the client already has.
+
+Two real bugs surfaced only once real browser verification was possible, not from unit tests: a `/auth/login` CORS bug rooted in a `HandlerMapping` race on the gateway (see [API Gateway Service](./⭐-API-Gateway-Service)), and a gap in `httpClient.ts`'s error handling, which had only ever been exercised against the gateway's own hand-built error shape until `order-service`'s real, message-less error responses exposed it.
+
+20 Vitest + React Testing Library tests cover the login flow, order entry, and live status - the first frontend test suite in this repo, now run by CI's own `Frontend` job. See [`docs/architecture.md`](https://github.com/Terrence721/saga-full/blob/main/docs/architecture.md) for the full phase-by-phase reasoning (Phases 50-56) and [`todo.md`](https://github.com/Terrence721/saga-full/blob/main/todo.md) for the build log.

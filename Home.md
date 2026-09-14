@@ -12,6 +12,10 @@ This wiki is a set of short pointers, not a duplicate of the real documentation 
 
 [User Contract](./⭐-User-Contract) · [User Service](./⭐-User-Service) · [Order Service](./⭐-Order-Service) · [Payment Service](./⭐-Payment-Service) · [Restaurant Service](./⭐-Restaurant-Service) · [API Gateway Service](./⭐-API-Gateway-Service)
 
+## Frontend
+
+- [Frontend](./⭐-Frontend) — the register/POS UI: React/TypeScript/Vite/Tailwind, calling the gateway directly, live order status via a hand-rolled SSE reader
+
 ## Elsewhere
 
 - [Diagram pages](https://terrence721.github.io/saga-full/diagrams/system-architecture.html) — the primary architecture reference the pages above point to (system architecture, saga flow, services reference, testing strategy)
